@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#29190f">
+<title>ЕМ — сеть городских кафе | Как хочу, так и ем.</title>
+<meta name="description" content="Соберите боул на свой вкус и посмотрите, как работает открытая роботизированная кухня «ЕМ». Проект сети городских кафе Андрея Васина для X5.">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="preload" as="image" href="media/lunch.webp">
+<link rel="preload" as="font" href="fonts/Inter_700Bold.woff" type="font/woff" crossorigin>
+<link rel="stylesheet" href="cafe-v2.css">
+<script defer src="estimate.js"></script><script defer src="cafe-v2.js"></script>
+</head>
+<body>
+<svg aria-hidden="true" class="sprites" xmlns="http://www.w3.org/2000/svg">
+<symbol id="bowl" viewBox="0 0 24 24"><path d="M2 10.8h20c-.5 5.1-4.3 9-10 9s-9.5-3.9-10-9ZM8.7 21h6.6M3.4 10.8c0-2.3 1.6-4 4-4a4 4 0 0 1 7.7-.6c2.4-1 5.5.9 5.5 4.6M9.4 10.7a3 3 0 0 1 3-2.4M16 7.2l3-5m-.6 6.8 4-4.2"/></symbol>
+<symbol id="dawn" viewBox="0 0 24 24"><path d="M2 17h20M5.5 20.5h13m-12-3.6a5.5 5.5 0 0 1 11 0M12 7V4M3 8l2 2m14 0 2-2M2 13l1.6.5M22 13l-1.6.5"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5.1"/><path d="M12 1v2.5M12 20.5V23M1 12h2.5m17 0H23M4.2 4.2 6 6m12 12 1.8 1.8m0-15.6L18 6M6 18l-1.8 1.8"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 14A9 9 0 0 1 10 3a9.15 9.15 0 1 0 11 11Z"/><path d="M17 2v6m-3-3h6M21 9v2m-1-1h2"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M7 4.9q0-1.7 1.6-.85l11 6.95q1.42 1 0 2l-11 6.95Q7 20.8 7 19.1Z"/></symbol>
+<symbol id="x" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+<symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="3.5"/><path d="m3 6 7.6 6a2.4 2.4 0 0 0 2.8 0L21 6"/></symbol>
+<symbol id="cup" viewBox="0 0 24 24"><path d="M3 8h14v5a7 7 0 0 1-14 0zm14 0h2a3.5 3.5 0 0 1 0 7h-2M5 21h11M7 2v2.5M11.5 2v2.5"/></symbol>
+<symbol id="cake" viewBox="0 0 24 24"><path d="M2.5 11 16 5c3 1 5.5 3.5 5.5 6v8.5h-19zm0 0h19M3 15h18M12.5 6.4v-3"/></symbol>
+<symbol id="copy-icon" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5q0-2-2-2H5Q3 3 3 5v8q0 2 2 2"/></symbol>
+</svg>
+<a class="skip" href="#research">К содержанию</a>
+<header id="mast"><div class="wrap bar">
+<a href="#top" class="wordmark" aria-label="ЕМ, начало страницы"><b>ЕМ</b><span>городское<br>кафе</span></a>
+<nav id="links" aria-label="Навигация">
+<a href="#story">О кафе</a><a href="#menu">Меню</a><a href="#kitchen">Открытая кухня</a><a href="#pilot">Для X5</a>
+</nav>
+<a class="contact" href="#andrey">Обсудить проект</a>
+<button id="toggle" aria-label="Открыть навигацию" aria-controls="links" aria-expanded="false"><i></i><i></i></button>
+</div></header>
+<main>
+<section class="hero" id="top" aria-label="ЕМ — городское кафе">
+<div class="backdrops" aria-hidden="true">
+<img src="media/teriyaki.webp" width="1672" height="941" alt="" fetchpriority="low" data-pic="2">
+<img src="media/berries.webp" width="1672" height="941" alt="" fetchpriority="low" data-pic="0">
+<img src="media/lunch.webp" width="1672" height="941" alt="" fetchpriority="high" data-pic="1" class="shown">
+</div>
+<div class="wrap heroLayout">
+<div class="lead">
+<h1>Как хочу,<br>так и <span>ем<svg fill="currentColor" viewBox="0 0 193 18" preserveAspectRatio="none" aria-hidden="true"><path d="M3 12Q82 -7 186 6Q197 10 187 10C131 6 66 9 7 17Q-3 18 3 12Z"/></svg></span>.</h1>
+<p>Вы выбираете состав и размер порции.<br class="desktop"> Робот собирает боул у вас на&nbsp;глазах.</p>
+<div class="heroActions">
+<button class="primary" data-order="active"><svg class="icon"><use href="#bowl"/></svg>Собрать боул</button>
+<button class="play" data-film><span><svg class="icon"><use href="#play"/></svg></span>Смотреть видео</button>
+</div>
+</div>
+<div class="heroBottom">
+<div class="choose" role="group" aria-label="Приём пищи">
+<button data-meal="0" aria-pressed="false"><svg class="icon"><use href="#dawn"/></svg>Завтрак</button>
+<button data-meal="1" aria-pressed="true"><svg class="icon"><use href="#sun"/></svg>Обед</button>
+<button data-meal="2" aria-pressed="false"><svg class="icon"><use href="#moon"/></svg>Ужин</button>
+</div>
+<button class="mealName" data-order="active" aria-live="polite"><span id="currentDish">Домашний обед</span><span id="weight">380 г</span></button>
+</div>
+</div>
+</section>
+<section id="research" class="wrap space research" aria-labelledby="why">
+<div class="insight">
+<div class="copy">
+<p class="kicker">Исследование</p>
+<h2 id="why">Почему я начал<br><em>с рабочего обеда</em></h2>
+<p>Я сравнил четыре повода купить готовую еду. У рабочего обеда особое сочетание частоты и нехватки времени. Если потратить по шесть минут на дорогу туда и обратно и восемь на очередь, на сам обед останется всего 13 минут.</p>
+<p>Главным конкурентом кафе я считаю обед из дома. Там человек сам решает, что положить в контейнер. А если дать ему тот же выбор, но приготовить всё к началу перерыва?</p>
+<a class="report" href="media/EM_Research.pdf" download="EM_Research.pdf"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Скачать исследование<span>PDF · 26 стр.</span></a>
+<a class="emSee" href="media/EM_Research.pdf" target="_blank" rel="noopener">Открыть исследование ↗</a>
+</div>
+<div class="evidence">
+<div><b>33 мин</b><p>Столько в среднем занимает обед у работающих россиян с учётом дороги и ожидания.<a target="_blank" rel="noopener" href="https://fomag.ru/news-streem/obedennyy-pereryv-u-rabotayushchikh-rossiyan-v-srednem-zanimaet-polchasa/">Авито Работа и Купер, 2026 ↗</a></p></div>
+<div><b>52%</b><p>Доля тех, кто приносит еду из дома, среди работающих на территории работодателя.<a target="_blank" rel="noopener" href="https://rnti.ru/news/obshchestvo/opros-pokazal-skolko-rossiyan-prinosyat-obed-na-rabotu-iz-doma/">SuperJob, 5 000 опрошенных, 2026 ↗</a></p></div>
+<div><b>520 ₽</b><p>Столько в среднем тратят на рабочий обед опрошенные москвичи.<a target="_blank" rel="noopener" href="https://fomag.ru/news-streem/obedennyy-pereryv-u-rabotayushchikh-rossiyan-v-srednem-zanimaet-polchasa/">Авито Работа и Купер, 2026 ↗</a></p></div>
+</div></div>
+<div class="ranking">
+<div><h3>Что проверять первым?</h3>
+<p>По десяти критериям рабочий обед получил 7,44 из 10 в моей модели. Это приоритет для первого эксперимента. Анализ открытых данных пока не отвечает на главный вопрос — будут ли люди платить за обед повторно.</p>
+<p>Для теста я выбрал цену <strong>479&nbsp;₽</strong> — чуть ниже среднего расхода в Москве. При одинаковой цене будут ли гости чаще возвращаться за обедом, если смогут бесплатно заменить один ингредиент?</p></div>
+<div class="score">
+<div class="weights" role="group" aria-label="Способ оценки сценариев">
+<button data-grade="0" aria-pressed="true">Моя оценка</button><button data-grade="1" aria-pressed="false">Равные веса</button><button data-grade="2" aria-pressed="false">Без X5</button></div>
+<ol aria-live="polite">
+<li style="--score:74.4%"><span>Обед на работе</span><b>7,44</b></li>
+<li style="--score:70.3%"><span>Еда по пути</span><b>7,03</b></li>
+<li style="--score:68.7%"><span>Ужин дома без готовки</span><b>6,87</b></li>
+<li style="--score:55.3%"><span>Семейный визит в кафе</span><b>5,53</b></li></ol>
+<small>Приоритет проверки в баллах из 10. Методика на стр. 20–21.</small>
+</div></div>
+</section>
+<section id="story" class="wrap space story">
+<div class="copy">
+<p class="kicker">Философия ЕМ</p>
+<h2>Мне как вчера.<br><em>Только с фасолью.</em></h2>
+<p>В «ЕМ» у каждого своё «как обычно». Можно смешать пюре с фасолью, взять двойную порцию овощей или убрать соус. И никому не объяснять, почему так вкуснее.</p>
+<p>Свобода выбора начинается ещё до еды. Сегодня хочется молча забрать привычный обед. Завтра — спросить у человека за стойкой, с чем попробовать гречку.</p>
+<p>Поэтому робот отмеряет порции, а у сотрудника остаётся время на гостя.</p>
+<button class="textlink" data-order="mix">Попробовать пюре с фасолью</button>
+</div>
+<figure class="place">
+<img src="media/day.webp" width="1536" height="1024" loading="lazy" alt="Дневной фасад «ЕМ» с окнами на открытую кухню" class="shown">
+<img src="media/evening.webp" width="1536" height="1024" loading="lazy" alt="Вечерняя подсветка фасада «ЕМ»" aria-hidden="true">
+<div class="lights" role="group" aria-label="Освещение фасада">
+<button data-light="0" aria-pressed="true"><svg class="icon"><use href="#sun"/></svg>День</button>
+<button data-light="1" aria-pressed="false"><svg class="icon"><use href="#moon"/></svg>Вечер</button>
+</div>
+</figure></section>
+<section id="menu" class="orderZone" aria-labelledby="try"><div class="wrap orderLayout">
+<div class="copy orderWords">
+<p class="kicker">Меню в телефоне</p>
+<h2 id="try">Что положим<br><em>в ваш боул?</em></h2>
+<p>Нажмите на ингредиент, чтобы заменить его на равноценный бесплатно. За дополнительные порции можно доплатить. Цена, вес и КБЖУ меняются прямо в заказе.</p>
+<div class="shortcuts" aria-label="Быстрый выбор блюда">
+<button data-order="0" aria-pressed="false"><img src="order/img/EM_Breakfast.webp" alt="" loading="lazy"><span>Ягодная овсянка<small>Ягоды, миндаль и мёд</small></span><b>179 ₽</b></button>
+<button data-order="1" aria-pressed="true"><img src="order/img/EM_Lunch.webp" alt="" loading="lazy"><span>Домашний обед<small>Пюре, тефтели, горошек и соус</small></span><b>299 ₽</b></button>
+<button data-order="2" aria-pressed="false"><img src="order/img/EM_Dinner.webp" alt="" loading="lazy"><span>Курица терияки<small>Рис жасмин, курица и брокколи</small></span><b>299 ₽</b></button>
+</div>
+<div class="orderActions"><button class="primary" data-order="combo">Обед за 479 ₽<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+<button class="textlink" data-order="3">Собрать с нуля</button></div>
+<p class="orderNote">В обед за 479 ₽ входят горячее, салат и морс. Оформите заказ, чтобы увидеть сборку и выдачу на ваше имя. Оплата не нужна.</p>
+</div>
+<div class="deviceArea">
+<div class="phoneShell" id="phone"><div id="demo" class="handset"><div class="opening">Открываем меню…</div></div></div>
+<div class="deviceControls"><button id="expandOrder" aria-expanded="false" aria-controls="phone"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M4 15v5h5M15 20h5v-5"/></svg><span>Развернуть меню</span></button><a href="#kitchen">К кухне ↓</a></div>
+</div>
+</div></section>
+<section id="kitchen" class="kitchen"><div class="wrap space">
+<div class="sectionHead"><div><p class="kicker">Открытая кухня</p><h2>Весь заказ на виду</h2></div>
+<button class="play" data-film><span><svg class="icon"><use href="#play"/></svg></span>Смотреть сборку · 0:23</button></div>
+<figure class="process">
+<img loading="lazy" class="shown" src="order/img/line.webp" alt="Четыре секции линии с 16 прозрачными тубусами" width="1672" height="941">
+<img loading="lazy" src="order/img/pour.webp" alt="Дозатор добавляет грибной соус в боул" aria-hidden="true">
+<img loading="lazy" src="order/img/counter.webp" alt="Сотрудница и именная стойка выдачи перед открытой кухней" aria-hidden="true">
+</figure>
+<div class="steps" role="group" aria-label="Этап работы кухни">
+<button data-step="0" aria-pressed="true"><strong>Выбор</strong><span>Выберите блюдо в приложении, на терминале или у стойки. Можно заказать к определённому времени.</span></button>
+<button data-step="1" aria-pressed="false"><strong>Сборка</strong><span>Линия отмеряет порции из 16 ингредиентов. Цель пилота — выдать заказ за три минуты после сканирования QR-кода.</span></button>
+<button data-step="2" aria-pressed="false"><strong>Выдача</strong><span>Сотрудник добавляет десерт и кофе. Ищите свой поднос на стойке с вашим именем.</span></button>
+</div>
+</div></section>
+<section class="wrap space peers" id="benchmarks" aria-labelledby="world">
+<p class="kicker">Мировой опыт</p><h2 id="world">Что уже работает<br><em>в других сетях</em></h2>
+<div class="bench">
+<article><div class="brandline"><h3>Sweetgreen</h3><span>Автоматизация</span></div>
+<div class="bignum">36 <small>из 290 ресторанов</small></div>
+<p>К 27 сентября 2026 года в 36 ресторанах Sweetgreen работала автоматическая линия Infinite Kitchen. Годом ранее руководство оценивало разницу в доле расходов на труд примерно в 7&nbsp;п.&nbsp;п. в пользу точек с линией при сопоставимых сроках работы и объёмах продаж.</p>
+<p>В III квартале 2026 года чистый убыток всей сети составил 30,7&nbsp;млн&nbsp;$. Экономия на сборке сама по себе ещё не гарантирует прибыль кафе.</p>
+<div class="citations"><a href="https://www.sec.gov/Archives/edgar/data/1477815/000162828026071243/sg-20260927.htm" target="_blank" rel="noopener">Отчёт 10-Q ↗</a><a href="https://www.liptonfinancialservices.com/wp-content/uploads/Sweetgreen-Inc.-SG-Q3-2025-Earnings-Call-Transcript-_-Seeking-Alpha.pdf#page=7" target="_blank" rel="noopener">Комментарий руководства ↗</a></div>
+</article>
+<article><div class="brandline"><h3>CAVA</h3><span>Выбор состава</span></div>
+<div class="bignum">500 <small>ресторанов</small></div>
+<p>В CAVA можно взять готовый рецепт или собрать боул из любимых ингредиентов. К концу III квартала 2026 финансового года этот формат вырос до 500 ресторанов.</p>
+<p>За квартал продажи сопоставимых ресторанов выросли на 3,1% год к году. Чистая прибыль CAVA Group составила 13,2&nbsp;млн&nbsp;$. Этот пример показывает масштаб, которого может достичь сеть с гибким меню.</p>
+<div class="citations"><a href="https://investor.cava.com/news/news-details/2026/CAVA-Group-Reports-Third-Quarter-2026-Results/default.aspx" target="_blank" rel="noopener">Отчёт CAVA Group ↗</a><a href="https://cava.com/menu" target="_blank" rel="noopener">Меню CAVA ↗</a></div>
+</article></div>
+<div class="lesson"><h3>Что возьмём в «ЕМ»</h3><p>Сначала проверим, возвращаются ли москвичи за обедом, который можно менять под себя. Затем сравним ручную и автоматическую сборку по затратам на 100 заказов, включая загрузку ингредиентов, мойку и обслуживание линии.</p></div>
+</section>
+<section class="wrap space forx" id="pilot">
+<div class="sectionHead"><div><p class="kicker">Предложение для X5</p><h2>От одного обеда<br>до сети городских кафе</h2></div>
+<p>Предлагаю начать с коммерческого района внутри ТТК Москвы. Фабрика X5 могла бы готовить ингредиенты партиями, а кафе — собирать из них блюда на заказ. Так каждая новая точка сможет работать с общими закупками, логистикой и рецептами.</p></div>
+<div class="emBridge"><h3>Что можно взять у X5</h3><p>В <a href="https://www.x5.ru/ru/news/perekryostok-otkryl-obnovlennyy-format-supermarketa" rel="noopener" target="_blank">«Перекрёстке Select» ↗</a> уже можно настроить напиток в приложении и забрать его с умной стойки. В «ЕМ» проверю, увеличит ли возможность изменить горячий обед число повторных покупок без скидки.</p></div>
+<div class="test">
+<div class="testIntro"><h3>Первый тест</h3><p>На одной площадке предложим обед за <b>479&nbsp;₽</b> — горячее, салат и морс. Случайным образом разделим гостей на две группы. Первой предложим фиксированный набор, второй разрешим бесплатно заменить один ингредиент. В обоих случаях соберём обед вручную.</p></div>
+<div><h3>10 дней набора + 14 дней наблюдения</h3><p>Набираем группы 10 рабочих дней. За каждым гостем наблюдаем 14 дней с первой оплаты. Сравним повторные покупки без скидки, долю оплат, время выдачи и вклад после переменных расходов. Срок для последнего гостя тоже отсчитываем полностью.</p></div>
+</div>
+<details class="method emGate"><summary>Когда продолжать, менять обед или остановиться?</summary><div>
+<p>Предлагаю ограничить расходы суммой первой строки модели «Проверка спроса и доступа». До старта согласуем размер выборки и правила сравнения с обычными продажами готовой еды поблизости. При нехватке данных не расширяем тест автоматически.</p>
+<p>Предлагаю продолжать тест, если в группе с правом замены доля вернувшихся без скидки за 14 дней окажется хотя бы на 5 п. п. выше, чем в группе с фиксированным меню. Средний вклад от обеда после переменных затрат должен быть положительным и не ниже, чем у фиксированного набора.</p>
+<p>При росте повторов и падении вклада пересмотрю список замен. Если разницы нет, оставлю фиксированное меню. При отсутствии дополнительного вклада для X5 остановлю расширение. Это мои критерии для обсуждения. Решение о линии потребует отдельного расчёта.</p>
+</div></details>
+<section class="calculator" id="economy" aria-labelledby="eq">
+<div class="calcText">
+<p class="kicker">Экономика кафе</p><h3 id="eq">Сколько продаж нужно одному кафе?</h3>
+<p>Меняйте план продаж или сравните три сценария. Кухня может обслужить лишь часть пикового спроса. Все числа — гипотезы. При базовых параметрах я бы начал с ручной проверки спроса.</p>
+<div class="ranges">
+<div class="emPresets" aria-label="Сценарии спроса" role="group"><button data-case="420,120" aria-pressed="true">База</button><button data-case="483,120" aria-pressed="false">У порога</button><button data-case="540,180" aria-pressed="false">Высокий спрос</button></div>
+<label for="weekday">План продаж в будний день <output id="wd" for="weekday">420</output></label>
+<input type="range" id="weekday" min="150" max="700" value="420" step="1">
+<label for="weekend">План продаж в выходной <output id="we" for="weekend">120</output></label>
+<input type="range" id="weekend" min="0" max="350" value="120" step="1">
+<label for="staff">Экономия часов в месяц <output id="hours" for="staff">300 ч</output></label>
+<input type="range" id="staff" min="0" max="450" value="300" step="1">
+</div>
+<button class="textlink" id="reset">Сбросить параметры</button>
+</div>
+<div class="balance">
+<div id="reads" aria-live="polite" aria-atomic="true">
+<p class="target">План для безубыточности X5</p><div class="threshold"><b id="breakeven">483</b> <span>продажи<br>в будний день</span></div>
+<dl><div><dt>Чеков за месяц</dt><dd id="checks">10 047</dd></div><div><dt>EBITDA кафе</dt><dd id="ebitda">+207 тыс. ₽</dd></div><div class="deduct"><dt>Управление проектом</dt><dd id="centre"></dd></div>
+<div class="deduct"><dt>Резерв на обновление</dt><dd id="reserve"></dd></div>
+<div class="deduct"><dt>Упущенная маржа других точек X5</dt><dd id="lost"></dd></div>
+<div class="net"><dt>Результат для X5 за месяц</dt><dd id="flow">−258 тыс. ₽</dd></div><div><dt>Эффект линии в сравнении<br>с ручной сборкой</dt><dd id="saving">+141 тыс. ₽</dd></div></dl>
+</div>
+<p class="netNote">Результат для X5 — то, что остаётся от EBITDA кафе после трёх вычетов выше, до налога на прибыль и возврата вложений. Эффект линии сравниваем с ручной сборкой и к результату повторно не прибавляем.</p><p id="assessment"></p>
+<button class="fullModel" id="finance">Открыть полный расчёт</button>
+</div>
+</section>
+<div class="emBridge emCosts"><h3>479 ₽ за обед, 395 ₽ в среднем</h3><p>Половина чеков в модели — наборы за 479 ₽. Остальные покупки дешевле. На завтраки приходится 25%, на отдельное блюдо с добавками — 20%, на напиток — 5%. В исследовании на с. 18 старт за 18 млн ₽ иллюстрирует отраслевой пример. В «ЕМ» заложено 25 млн ₽, включая 10 млн ₽ на линию и 8 млн ₽ на помещение и оснащение.</p></div>
+<details class="method"><summary>Какие допущения заложены в расчёт?</summary><div>
+<p>Это предварительная модель автора. Средний чек — 395 ₽. В месяце 22 будних дня и 8 выходных. На пик приходится 45% спроса за 2,5 часа. При выполнении 98,5% доступных заказов один чек даёт 211,25 ₽ до постоянных расходов кафе.</p>
+<p>Постоянные расходы кафе — 1,915 млн ₽ в месяц. Из EBITDA кафе вычитаем 250 тыс. ₽ на управление и 2% выручки на обновление оборудования. Предполагаем, что 15% заказов заменят покупки в других точках X5. Каждая такая замена стоит группе 90 ₽ упущенной маржи. Денежный поток рассчитан до налога на прибыль и финансирования при допущении об освобождении от НДС.</p>
+<p>Эффект линии — отдельное сравнение с ручной сменой при той же загрузке. Из стоимости сэкономленных часов вычитаются сервис и потери при сбоях. Штат автоматизированного кафе в этом сравнении фиксирован, поэтому ползунок часов меняет только эффект линии. Вложения в оборудование учтены в полном расчёте окупаемости.</p>
+</div></details>
+</section>
+</main>
+<footer id="andrey"><div class="wrap">
+<div class="founder"><div class="person"><img src="media/andrey.webp" loading="lazy" width="88" height="88" alt="Андрей Васин"><div><b>Андрей Васин</b><span>Автор проекта «ЕМ»</span></div></div>
+<div class="last"><h2>Почему я предложил «ЕМ»</h2>
+<p>В вакансии X5 я увидел имена Рэя Крока, Фреда ДеЛюки и Тома Монагана. Я задал себе вопрос, какое кафе сегодня можно было бы открыть в сотнях районов и при этом оставить гостю свободу выбора.</p>
+<p>В Food Solutions я запустил три производства готовой еды. От осмотра отобранных помещений до первой отгрузки у нас ушло семь недель в Петербурге и пять в Сочи. В «ЕМ» я бы так же начал с того, что можно повторить в каждой точке, — рецептуры, оборудования и работы команды.</p>
+<p>Предлагаю за 30 минут обсудить мою роль, прошлый запуск и проверку спроса на одной площадке. Начну с платных обедов ручной сборки. Если гости не вернутся или X5 не получит дополнительного дохода, пересмотрю идею.</p>
+<div class="finalActions"><a class="primary" href="mailto:papkakok@gmail.com?subject=%D0%95%D0%9C%20%C3%97%20X5"><svg class="icon"><use href="#mail"/></svg>Написать Андрею</a><a class="telegram" href="https://t.me/Nerwad" target="_blank" rel="noopener">Telegram</a></div>
+<button id="copy" aria-label="Скопировать почту Андрея"><span>papkakok@gmail.com</span><svg class="icon"><use href="#copy-icon"/></svg></button><span id="copied" role="status"></span>
+</div>
+<div class="resume">
+<p>Вы просили обойтись без классического резюме. Кажется, теперь самое время.</p>
+<a class="cvDownload" href="media/Andrey_Vasin_X5.pdf" download="Andrey_Vasin_X5.pdf" type="application/pdf"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Скачать резюме<span>PDF</span></a>
+<a class="emSee" href="media/Andrey_Vasin_X5.pdf" target="_blank" rel="noopener">Открыть резюме · 2 стр. ↗</a>
+<a class="emSee emBack" href="https://xn--5-9sb2bbh.xn--p1ai/#andrey" target="_top">← Robo5 и мои запуски</a>
+</div>
+</div>
+<div class="fineprint"><a class="wordmark" href="#top" aria-label="Вернуться наверх"><b>ЕМ</b></a><span>Концепция сети городских кафе для X5. Демонстрация без оплаты.</span><a href="#top">Наверх</a></div>
+</div></footer>
+
+<dialog id="movie" aria-label="Видео о кухне ЕМ"><div class="dialogBar"><b>Домашний обед в «ЕМ»</b><button data-close aria-label="Закрыть видео"><svg class="icon"><use href="#x"/></svg></button></div>
+<video preload="none" playsinline controls muted poster="order/img/line.webp" aria-label="Демонстрация сборки обеда, медовика и кофе с выдачей на стойке"><source src="media/kitchen.mp4" type="video/mp4"></video>
+<div class="movieFoot">Ускоренная демонстрация · Без звука<button class="primary" data-order="1">Собрать обед</button></div></dialog>
+<dialog id="account" aria-label="Финансовая модель ЕМ"><div class="dialogBar"><b>ЕМ · Экономика одной точки</b><button data-close aria-label="Закрыть расчёт"><svg class="icon"><use href="#x"/></svg></button></div></dialog>
+<noscript>Включите JavaScript, чтобы открыть конструктор и пересчитать экономику кафе.</noscript>
+</body></html>
